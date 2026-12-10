@@ -65,6 +65,9 @@ export async function POST(request: Request) {
       ...(subscription
         ? {
             subscription_data: { metadata },
+            // Só pede cartão quando há algo a cobrar: com o cupom interno da
+            // equipe (100%) o total é zero. Cliente pagante continua vendo o cartão.
+            payment_method_collection: "if_required" as const,
             custom_text: {
               submit: { message: renewalSubmitMessage(country, siteLocale) },
             },
